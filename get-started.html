@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Get Started | West Linn Home Loans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0D1B2A;
+      --navy-card: #0F2030;
+      --gold: #C8913A;
+      --gold-light: #dba84f;
+      --gold-dim: rgba(200,145,58,0.18);
+      --gold-border: rgba(200,145,58,0.28);
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--navy);
+      background-image: radial-gradient(ellipse at 65% 0%, rgba(200,145,58,0.06) 0%, transparent 55%),
+                        radial-gradient(ellipse at 10% 85%, rgba(200,145,58,0.04) 0%, transparent 50%);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      border-bottom: 1px solid var(--gold-border);
+      background: rgba(13,27,42,0.96);
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 0.02em; }
+    .logo span { color: var(--gold); }
+    .header-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+
+    /* WIZARD SHELL */
+    .wizard-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 108px 24px 80px;
+    }
+
+    /* PROGRESS BAR */
+    .progress-wrap {
+      margin-bottom: 36px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+    .progress-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 4px;
+      transition: width 0.4s ease;
+    }
+
+    /* STEP */
+    .wizard-step {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .wizard-step.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .step-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+    .step-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    /* OPTION CARDS */
+    .options-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .options-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    .options-grid.cols-1 { grid-template-columns: 1fr; }
+
+    .option-card {
+      background: var(--navy-card);
+      border: 2px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      user-select: none;
+    }
+    .option-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .option-card.selected {
+      border-color: var(--gold);
+      background: rgba(200,145,58,0.1);
+    }
+    .option-icon { font-size: 24px; flex-shrink: 0; line-height: 1; }
+    .option-label { font-size: 15px; font-weight: 600; color: #fff; }
+    .option-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
+
+    /* NAV BUTTONS */
+    .step-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .btn-next {
+      flex: 1;
+      padding: 15px 28px;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-next:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-next:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-back {
+      padding: 15px 20px;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-back:hover { color: #fff; border-color: rgba(255,255,255,0.3); }
+
+    /* RESULTS CARD */
+    .results-card {
+      background: var(--navy-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+    }
+    .results-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .results-loan {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .results-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* CONTACT FORM */
+    .contact-form-wrap h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .contact-form-wrap .form-sub {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; margin-bottom: 14px; }
+    .form-group label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .form-group input {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input::placeholder { color: var(--text-dim); }
+    .form-group input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,145,58,0.15); }
+    .submit-btn {
+      width: 100%;
+      padding: 15px 20px;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 6px;
+    }
+    .submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+    .form-disclaimer { font-size: 11px; color: var(--text-dim); text-align: center; margin-top: 12px; line-height: 1.5; }
+
+    /* SUCCESS */
+    .success-block {
+      display: none;
+      text-align: center;
+      padding: 48px 24px;
+    }
+    .success-icon-circle {
+      width: 64px; height: 64px;
+      background: var(--gold-dim);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .success-icon-circle svg { color: var(--gold); }
+    .success-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .success-text { font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--gold-border); padding: 28px 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: #fff; }
+    .footer-brand span { color: var(--gold); }
+    .footer-legal { font-size: 12px; color: var(--text-dim); text-align: right; line-height: 1.6; }
+
+    @media (max-width: 600px) {
+      header { padding: 18px 20px; flex-direction: column; gap: 6px; text-align: center; }
+      .wizard-shell { padding: 108px 16px 60px; }
+      .options-grid.cols-2 { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { padding: 24px; flex-direction: column; text-align: center; }
+      .footer-legal { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/" class="logo">West Linn <span>Home Loans</span></a>
+    <div class="header-tag">Oregon Licensed Mortgage Professional</div>
+  </header>
+
+  <div class="wizard-shell">
+
+    <!-- PROGRESS -->
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="progress-text">Step 1 of 6</span>
+        <span id="progress-pct">17%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 17%;"></div>
+      </div>
+    </div>
+
+    <!-- STEP 1: Property Type -->
+    <div class="wizard-step active" id="step-1">
+      <p class="step-eyebrow">Step 1 — Property</p>
+      <h2 class="step-title">What type of property are you buying?</h2>
+      <p class="step-subtitle">Select all that apply to your situation.</p>
+      <div class="options-grid cols-2" id="step1-options">
+        <div class="option-card" data-value="Single Family">
+          <span class="option-icon">🏡</span>
+          <div>
+            <div class="option-label">Single Family</div>
+            <div class="option-sub">Detached home, 1 unit</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="Condo / Townhome">
+          <span class="option-icon">🏢</span>
+          <div>
+            <div class="option-label">Condo / Townhome</div>
+            <div class="option-sub">Attached or strata unit</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="Multi-Family">
+          <span class="option-icon">🏘</span>
+          <div>
+            <div class="option-label">Multi-Family</div>
+            <div class="option-sub">2–4 units</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="Refinance">
+          <span class="option-icon">🔄</span>
+          <div>
+            <div class="option-label">Refinance</div>
+            <div class="option-sub">I already own a home</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-next" id="next-1" disabled onclick="nextStep(1)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Purchase Price -->
+    <div class="wizard-step" id="step-2">
+      <p class="step-eyebrow">Step 2 — Purchase Price</p>
+      <h2 class="step-title">What's your estimated purchase price?</h2>
+      <p class="step-subtitle">Choose the range that best fits your target home.</p>
+      <div class="options-grid cols-1" id="step2-options">
+        <div class="option-card" data-value="Under $300k">
+          <span class="option-icon">💰</span>
+          <div><div class="option-label">Under $300,000</div></div>
+        </div>
+        <div class="option-card" data-value="$300k–$500k">
+          <span class="option-icon">💰</span>
+          <div><div class="option-label">$300,000 – $500,000</div></div>
+        </div>
+        <div class="option-card" data-value="$500k–$750k">
+          <span class="option-icon">💰</span>
+          <div><div class="option-label">$500,000 – $750,000</div></div>
+        </div>
+        <div class="option-card" data-value="$750k–$1M">
+          <span class="option-icon">💰</span>
+          <div><div class="option-label">$750,000 – $1,000,000</div></div>
+        </div>
+        <div class="option-card" data-value="Over $1M">
+          <span class="option-icon">💰</span>
+          <div><div class="option-label">Over $1,000,000</div></div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-back" onclick="goBack(2)">← Back</button>
+        <button class="btn-next" id="next-2" disabled onclick="nextStep(2)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Down Payment -->
+    <div class="wizard-step" id="step-3">
+      <p class="step-eyebrow">Step 3 — Down Payment</p>
+      <h2 class="step-title">How much are you planning to put down?</h2>
+      <p class="step-subtitle">This affects which programs you qualify for and your monthly payment.</p>
+      <div class="options-grid cols-1" id="step3-options">
+        <div class="option-card" data-value="0%" data-down="0">
+          <span class="option-icon">🏦</span>
+          <div>
+            <div class="option-label">0% Down</div>
+            <div class="option-sub">VA eligible only</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="3%" data-down="3">
+          <span class="option-icon">🏦</span>
+          <div>
+            <div class="option-label">~3% Down</div>
+            <div class="option-sub">FHA / HomeReady / Home Possible</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="7%" data-down="7">
+          <span class="option-icon">🏦</span>
+          <div>
+            <div class="option-label">~5–10% Down</div>
+            <div class="option-sub">Conventional with PMI</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="15%" data-down="15">
+          <span class="option-icon">🏦</span>
+          <div>
+            <div class="option-label">~15% Down</div>
+            <div class="option-sub">Conventional, lower PMI</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="20%" data-down="20">
+          <span class="option-icon">🏦</span>
+          <div>
+            <div class="option-label">20%+ Down</div>
+            <div class="option-sub">No PMI required</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-back" onclick="goBack(3)">← Back</button>
+        <button class="btn-next" id="next-3" disabled onclick="nextStep(3)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Credit Score -->
+    <div class="wizard-step" id="step-4">
+      <p class="step-eyebrow">Step 4 — Credit</p>
+      <h2 class="step-title">What's your approximate credit score?</h2>
+      <p class="step-subtitle">Your best estimate is fine — no credit pull happens here.</p>
+      <div class="options-grid cols-1" id="step4-options">
+        <div class="option-card" data-value="720+" data-credit="720">
+          <span class="option-icon">⭐</span>
+          <div>
+            <div class="option-label">720 or above</div>
+            <div class="option-sub">Excellent — best available rates</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="680–719" data-credit="680">
+          <span class="option-icon">⭐</span>
+          <div>
+            <div class="option-label">680 – 719</div>
+            <div class="option-sub">Very good — strong options</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="620–679" data-credit="620">
+          <span class="option-icon">⭐</span>
+          <div>
+            <div class="option-label">620 – 679</div>
+            <div class="option-sub">Good — conventional or FHA eligible</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="580–619" data-credit="580">
+          <span class="option-icon">⭐</span>
+          <div>
+            <div class="option-label">580 – 619</div>
+            <div class="option-sub">Fair — FHA or VA most likely</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="Below 580" data-credit="500">
+          <span class="option-icon">⭐</span>
+          <div>
+            <div class="option-label">Below 580</div>
+            <div class="option-sub">Let's talk — options still exist</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-back" onclick="goBack(4)">← Back</button>
+        <button class="btn-next" id="next-4" disabled onclick="nextStep(4)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: Military Status (skipped when presetType is set) -->
+    <div class="wizard-step" id="step-5">
+      <p class="step-eyebrow">Step 5 — Eligibility</p>
+      <h2 class="step-title">Have you served in the U.S. military?</h2>
+      <p class="step-subtitle">Veterans and active duty may qualify for VA loans with $0 down and no PMI.</p>
+      <div class="options-grid cols-2" id="step5-options">
+        <div class="option-card" data-value="Yes" data-vet="true">
+          <span class="option-icon">🎖</span>
+          <div>
+            <div class="option-label">Yes</div>
+            <div class="option-sub">Veteran, active duty, or surviving spouse</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="No" data-vet="false">
+          <span class="option-icon">🏠</span>
+          <div>
+            <div class="option-label">No</div>
+            <div class="option-sub">Civilian buyer</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-back" onclick="goBack(5)">← Back</button>
+        <button class="btn-next" id="next-5" disabled onclick="nextStep(5)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- STEP 6: Employment -->
+    <div class="wizard-step" id="step-6">
+      <p class="step-eyebrow" id="step6-eyebrow">Step 6 — Employment</p>
+      <h2 class="step-title">What's your employment situation?</h2>
+      <p class="step-subtitle">This helps us understand how to document your income.</p>
+      <div class="options-grid cols-2" id="step6-options">
+        <div class="option-card" data-value="W-2 Employee">
+          <span class="option-icon">💼</span>
+          <div>
+            <div class="option-label">W-2 Employee</div>
+            <div class="option-sub">Salaried or hourly</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="Self-Employed">
+          <span class="option-icon">🧾</span>
+          <div>
+            <div class="option-label">Self-Employed</div>
+            <div class="option-sub">Business owner or 1099</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="Retired">
+          <span class="option-icon">🌅</span>
+          <div>
+            <div class="option-label">Retired</div>
+            <div class="option-sub">Pension, Social Security, or investments</div>
+          </div>
+        </div>
+        <div class="option-card" data-value="Other">
+          <span class="option-icon">📋</span>
+          <div>
+            <div class="option-label">Other</div>
+            <div class="option-sub">Contract, part-time, etc.</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-back" onclick="goBack(6)">← Back</button>
+        <button class="btn-next" id="next-6" disabled onclick="nextStep(6)">See My Results →</button>
+      </div>
+    </div>
+
+    <!-- STEP 7: Results + Contact Form -->
+    <div class="wizard-step" id="step-7">
+      <p class="step-eyebrow">Your Recommendation</p>
+      <h2 class="step-title">Here's what we found for you</h2>
+
+      <div class="results-card">
+        <div class="results-label">Best Match</div>
+        <div class="results-loan" id="results-loan">—</div>
+        <p class="results-note" id="results-note">—</p>
+      </div>
+
+      <div class="contact-form-wrap" id="contact-form-wrap">
+        <h3>Claim Your Free Consultation</h3>
+        <p class="form-sub">No credit pull. No obligation. I'll reach out within 24 hours.</p>
+        <form id="wizard-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" placeholder="Jane" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Smith" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone *</label>
+            <input type="tel" id="phone" name="phone" placeholder="(503) 555-0100" required />
+          </div>
+          <button type="submit" class="submit-btn" id="submit-btn">Get My Free Consultation →</button>
+        </form>
+        <p class="form-disclaimer">Your information is private and never sold. By submitting, you agree to be contacted about your inquiry.</p>
+      </div>
+
+      <div class="success-block" id="success-block">
+        <div class="success-icon-circle">
+          <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div class="success-title">You're All Set!</div>
+        <p class="success-text">Your information has been received. I'll be in touch within 24 hours to go over your options and next steps.</p>
+      </div>
+
+      <div class="step-nav" id="step7-nav">
+        <button class="btn-back" onclick="goBack(7)">← Back</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-brand">West Linn <span>Home Loans</span></div>
+    <div class="footer-legal">
+      Licensed Mortgage Loan Originator &middot; Oregon &middot; NMLS #1839449<br />
+      Mortgage Solutions Financial &middot; 900 Main Street, Suite 106, Oregon City, OR 97045 &middot; NMLS #61602<br />
+      <span style="font-size:10px;">Equal Housing Lender &copy;2026 Mortgage Solutions of Colorado, LLC., dba Mortgage Solutions Financial NMLS #61602. <a href="https://www.nmlsconsumeraccess.org" target="_blank" rel="noopener" style="color:var(--text-dim);text-decoration:underline;">NMLSConsumerAccess.org</a> &middot; Not a commitment to lend.</span>
+    </div>
+  </footer>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search)
+    const presetType = urlParams.get('type') // 'va', 'fha', 'conventional', or null
+    const DISPLAY_STEPS = presetType ? 6 : 7
+
+    const answers = {
+      propertyType: null,
+      purchasePrice: null,
+      downPayment: null,
+      creditScore: null,
+      isVeteran: null,
+      employment: null,
+    }
+
+    function updateProgress(step) {
+      const pct = Math.round((step / DISPLAY_STEPS) * 100)
+      document.getElementById('progress-fill').style.width = pct + '%'
+      document.getElementById('progress-text').textContent = 'Step ' + step + ' of ' + DISPLAY_STEPS
+      document.getElementById('progress-pct').textContent = pct + '%'
+    }
+
+    function showStep(n) {
+      document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active'))
+      document.getElementById('step-' + n).classList.add('active')
+      const displayStep = (presetType && n >= 6) ? n - 1 : n
+      updateProgress(displayStep)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+
+    function nextStep(n) {
+      if (n === 5 && presetType) {
+        answers.isVeteran = presetType === 'va'
+        showStep(6)
+        return
+      }
+      if (n === 6) {
+        buildResults()
+        showStep(7)
+        return
+      }
+      showStep(n + 1)
+    }
+
+    function goBack(n) {
+      if (n === 6 && presetType) { showStep(4); return }
+      if (n === 7) { showStep(6); return }
+      showStep(n - 1)
+    }
+
+    function getLoanRecommendation() {
+      if (presetType === 'va') return { loan: 'VA Loan', note: 'Based on your veteran status, a VA loan gives you $0 down, no PMI, and typically the lowest available rate. You\'ve earned this benefit — let\'s use it.' }
+      if (presetType === 'fha') return { loan: 'FHA Loan', note: 'An FHA loan is a strong fit for your situation — as little as 3.5% down, flexible credit guidelines, and a clear path to homeownership in the Portland metro.' }
+      if (presetType === 'conventional') return { loan: 'Conventional Loan', note: 'A conventional loan offers the most flexibility and typically the best long-term cost for buyers with strong credit. No upfront MIP, automatic PMI cancellation, and more property options.' }
+      if (answers.isVeteran) return { loan: 'VA Loan', note: 'Your military service qualifies you for a VA loan — $0 down, no PMI, and competitive rates. This is often the most powerful home financing option available anywhere.' }
+      if (answers.creditScore <= 580 || answers.downPayment <= 3) return { loan: 'FHA Loan', note: 'Based on your credit and down payment, an FHA loan is likely your best path — lower credit requirements, 3.5% down, and seller-paid closing costs allowed.' }
+      return { loan: 'Conventional Loan', note: 'With your credit and down payment, a conventional loan likely gives you the best rate and total cost — no upfront MIP, PMI that cancels at 20% equity, and maximum flexibility.' }
+    }
+
+    function buildResults() {
+      const rec = getLoanRecommendation()
+      document.getElementById('results-loan').textContent = rec.loan
+      document.getElementById('results-note').textContent = rec.note
+    }
+
+    // Single-select helper
+    function bindSingleSelect(containerId, answerKey, nextBtnId, valueAttr, dataAttr) {
+      const container = document.getElementById(containerId)
+      container.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('click', () => {
+          container.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'))
+          card.classList.add('selected')
+          answers[answerKey] = dataAttr ? parseFloat(card.dataset[dataAttr]) || card.dataset[dataAttr] : card.dataset.value
+          document.getElementById(nextBtnId).disabled = false
+        })
+      })
+    }
+
+    // Step 1: multi-select (store as comma-joined string)
+    ;(function() {
+      const container = document.getElementById('step1-options')
+      container.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('selected')
+          const selected = [...container.querySelectorAll('.option-card.selected')].map(c => c.dataset.value)
+          answers.propertyType = selected.join(', ') || null
+          document.getElementById('next-1').disabled = selected.length === 0
+        })
+      })
+    })()
+
+    bindSingleSelect('step2-options', 'purchasePrice', 'next-2')
+    bindSingleSelect('step3-options', 'downPayment', 'next-3', null, 'down')
+    bindSingleSelect('step4-options', 'creditScore', 'next-4', null, 'credit')
+    bindSingleSelect('step5-options', 'isVeteran', 'next-5')
+    bindSingleSelect('step6-options', 'employment', 'next-6')
+
+    // Update step 5 isVeteran from string to bool when step 5 is used
+    document.getElementById('step5-options').querySelectorAll('.option-card').forEach(card => {
+      card.addEventListener('click', () => {
+        answers.isVeteran = card.dataset.vet === 'true'
+      })
+    })
+
+    // Update step 6 eyebrow label when preset is used (step becomes "Step 5")
+    if (presetType) {
+      document.getElementById('step6-eyebrow').textContent = 'Step 5 — Employment'
+    }
+
+    // Initialize progress at step 1
+    updateProgress(1)
+
+    // Form submit
+    const wizardForm = document.getElementById('wizard-form')
+    const submitBtn = document.getElementById('submit-btn')
+    const contactWrap = document.getElementById('contact-form-wrap')
+    const successBlock = document.getElementById('success-block')
+    const step7Nav = document.getElementById('step7-nav')
+
+    wizardForm.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const firstName = document.getElementById('firstName').value.trim()
+      const lastName  = document.getElementById('lastName').value.trim()
+      const email     = document.getElementById('email').value.trim()
+      const phone     = document.getElementById('phone').value.trim()
+      if (!firstName || !email || !phone) { alert('Please fill in all required fields.'); return }
+
+      const rec = getLoanRecommendation()
+      const payload = {
+        firstName,
+        lastName,
+        email,
+        phone,
+        loanType: rec.loan,
+        source: 'Get Started Wizard',
+        propertyType: answers.propertyType,
+        purchasePrice: answers.purchasePrice,
+        downPayment: answers.downPayment,
+        creditScore: answers.creditScore,
+        isVeteran: answers.isVeteran,
+        employment: answers.employment,
+      }
+
+      submitBtn.disabled = true
+      submitBtn.textContent = 'Sending…'
+
+      try {
+        const res = await fetch('/api/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        })
+        if (!res.ok) throw new Error('Server error')
+        contactWrap.style.display = 'none'
+        step7Nav.style.display = 'none'
+        successBlock.style.display = 'block'
+        setTimeout(() => { window.location.href = 'https://phuongha.loans' }, 3200)
+      } catch (err) {
+        submitBtn.disabled = false
+        submitBtn.textContent = 'Get My Free Consultation →'
+        alert('Something went wrong. Please try again or call us directly.')
+      }
+    })
+  </script>
+</body>
+</html>
