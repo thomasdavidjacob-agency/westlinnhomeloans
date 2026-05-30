@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -570,6 +570,33 @@
         padding: 28px 22px;
       }
     }
+  
+    /* --- Down-payment / equity help box --- */
+    .dpa-section { max-width: 1200px; margin: 0 auto; padding: 80px 48px; border-top: 1px solid var(--gold-border); }
+    .dpa-box { background: var(--navy-card); border: 1px solid var(--gold-border); border-radius: 16px; padding: 44px 40px; box-shadow: 0 24px 64px rgba(0,0,0,0.35); }
+    .dpa-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px,4vw,40px); font-weight: 700; color: #fff; line-height: 1.14; margin: 6px 0 16px; }
+    .dpa-headline em { font-style: italic; color: var(--gold); }
+    .dpa-intro { font-size: 16px; color: var(--text-muted); line-height: 1.75; max-width: 660px; margin-bottom: 32px; }
+    .dpa-intro strong { color: var(--gold); font-weight: 600; }
+    .dpa-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: start; }
+    .dpa-form-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+    .dpa-apply { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 28px; background: var(--navy); border: 1px solid var(--gold-border); border-radius: 14px; }
+    .dpa-apply-label { font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+    .dpa-qr { width: 168px; height: 168px; background: #fff; border-radius: 12px; padding: 11px; }
+    .dpa-qr img { width: 100%; height: 100%; display: block; }
+    .dpa-apply-text { font-size: 13px; color: var(--text-muted); line-height: 1.5; max-width: 230px; }
+    .dpa-apply-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; background: var(--gold); color: var(--navy); border-radius: 8px; font-weight: 700; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; transition: background .2s, transform .15s; }
+    .dpa-apply-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .dpa-success { display: none; text-align: center; padding: 16px 0; }
+    @media (max-width: 920px) { .dpa-section { padding: 60px 24px; } .dpa-grid { grid-template-columns: 1fr; gap: 28px; } }
+  
+    /* align gold buttons straight across the QR box */
+    .dpa-grid { align-items: stretch; }
+    .dpa-grid > div:first-child { display: flex; flex-direction: column; padding-bottom: 28px; }
+    .dpa-grid #dpa-form { flex: 1 1 auto; display: flex; flex-direction: column; }
+    .dpa-grid #dpa-form .submit-btn { margin-top: auto; }
+    .dpa-apply { justify-content: flex-start; }
+    .dpa-apply .dpa-apply-btn { margin-top: auto; }
   </style>
 </head>
 <body>
@@ -627,7 +654,7 @@
       <div class="form-card">
 
         <div id="form-wrap">
-          <div class="form-title">Get Pre-Approved</div>
+          <div class="form-title">Get Pre-Qualified</div>
           <div class="form-subtitle">No cost. No obligation. Fast response.</div>
 
           <form id="lead-form" novalidate>
@@ -720,7 +747,7 @@
           <p class="card-body">
             Move-up buyers, investors, and borrowers with strong credit profiles benefit from conventional financing — the most flexible terms and fewer restrictions than government-backed loans.
           </p>
-          <span class="card-highlight">Best rates for strong credit</span>
+          <span class="card-highlight">Competitive rates for strong credit</span>
           <span class="card-learn">Learn More →</span>
         </a>
 
@@ -728,12 +755,75 @@
   </section>
 
   <!-- ─── FOOTER ─── -->
+
+  <section class="dpa-section">
+    <div class="dpa-box">
+      <p class="section-label">Zero &amp; Low Down</p>
+      <h2 class="dpa-headline">Having a hard time with the <em>down payment?</em></h2>
+      <p class="dpa-intro">You may need far less than you think. <strong>Down Payment Assistance (DPA)</strong> programs can cover part or all of your down payment — and sometimes closing costs too — through grants or a small second loan. And true zero-down options like <strong>VA</strong> (veterans &amp; active-duty military) and <strong>USDA</strong> (eligible rural &amp; suburban homes) can get you in with little to nothing up front. Let's find the one that fits you.</p>
+      <div class="dpa-grid">
+        <div>
+          <div class="dpa-form-title">Let's talk options</div>
+          <form id="dpa-form" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label for="dpa-firstName">First Name</label><input type="text" id="dpa-firstName" placeholder="Jane" required /></div>
+              <div class="form-group"><label for="dpa-phone">Phone</label><input type="tel" id="dpa-phone" placeholder="(503) 555-0100" required /></div>
+            </div>
+            <div class="form-group"><label for="dpa-email">Email</label><input type="email" id="dpa-email" placeholder="jane@example.com" required /></div>
+            <button type="submit" class="submit-btn" id="dpa-submit">Let's Talk Options &rarr;</button>
+          </form>
+          <div class="dpa-success" id="dpa-success">
+            <div class="success-icon"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></div>
+            <div class="success-title">You're All Set!</div>
+            <p class="success-text">Thanks — I'll reach out within 24 hours to walk through your down-payment options.</p>
+          </div>
+        </div>
+        <div class="dpa-apply">
+          <p class="dpa-apply-label">Ready to apply?</p>
+          <div class="dpa-qr"><img src="/solo-qr.svg" alt="Scan to start your application with Phuong Ha" /></div>
+          <p class="dpa-apply-text">Scan to start your secure application — or tap below.</p>
+          <a href="https://msf.tidalwave.ai/signup/phuong.ha/D6NDRB536C4Q72PD4OLG" class="dpa-apply-btn" target="_blank" rel="noopener">Start your application &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function(){
+      var f=document.getElementById('dpa-form'); if(!f) return;
+      var b=document.getElementById('dpa-submit');
+      var bt=b.textContent;
+      f.addEventListener('submit', async function(e){
+        e.preventDefault();
+        var firstName=document.getElementById('dpa-firstName').value.trim();
+        var phone=document.getElementById('dpa-phone').value.trim();
+        var email=document.getElementById('dpa-email').value.trim();
+        if(!firstName||!phone||!email){alert('Please enter your name, phone, and email.');return;}
+        b.disabled=true; b.textContent='Sending…';
+        try{
+          var res=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({firstName:firstName,lastName:'',email:email,phone:phone,loanType:'Down Payment Assistance'})});
+          if(!res.ok) throw new Error('err');
+          f.style.display='none'; document.getElementById('dpa-success').style.display='block';
+        }catch(err){ b.disabled=false; b.textContent=bt; alert('Something went wrong. Please call or text 971-444-9107.'); }
+      });
+    })();
+  </script>
+
   <footer>
     <div class="footer-brand">West Linn <span>Home Loans</span></div>
     <div class="footer-legal">
       Licensed Mortgage Loan Originator &middot; Oregon &middot; NMLS #1839449<br />
       Mortgage Solutions Financial &middot; 900 Main Street, Suite 106, Oregon City, OR 97045 &middot; NMLS #61602<br />
-      <span style="font-size:10px;color:var(--text-dim);">Equal Housing Lender &copy;2026 Mortgage Solutions of Colorado, LLC., dba Mortgage Solutions Financial NMLS #61602. <a href="https://www.nmlsconsumeraccess.org" target="_blank" rel="noopener" style="color:var(--text-dim);text-decoration:underline;">NMLSConsumerAccess.org</a></span>
+      <div style="display:flex;align-items:flex-start;gap:14px;margin-top:12px;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 203" width="52" height="53" role="img" aria-label="Equal Housing Lender" style="flex-shrink:0;color:#ffffff;" fill="currentColor">
+    <title>Equal Housing Lender</title>
+    <path fill-rule="evenodd" d="M100,2 L198,80 L198,160 L2,160 L2,80 L100,2 Z M100,22 L183,82 L183,148 L17,148 L17,82 L100,22 Z"/>
+    <rect x="42" y="90"  width="116" height="18" rx="1"/>
+    <rect x="42" y="120" width="116" height="18" rx="1"/>
+    <text x="100" y="181" font-family="Arial Black,Arial,sans-serif" font-size="19" font-weight="900" text-anchor="middle" letter-spacing="1">EQUAL HOUSING</text>
+    <text x="100" y="203" font-family="Arial Black,Arial,sans-serif" font-size="26" font-weight="900" text-anchor="middle" letter-spacing="2">LENDER</text>
+  </svg><span style="font-size:10px;color:var(--text-dim);">Equal Housing Lender &copy;2026 Mortgage Solutions of Colorado, LLC., dba Mortgage Solutions Financial NMLS #61602. <a href="https://www.nmlsconsumeraccess.org" target="_blank" rel="noopener" style="color:var(--text-dim);text-decoration:underline;">NMLSConsumerAccess.org</a></span>
+</div>
     </div>
   </footer>
 
